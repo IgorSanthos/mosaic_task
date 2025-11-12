@@ -1,0 +1,21 @@
+# Arquivos de Banco de Dados
+*.db
+*.db-journal
+
+# Dependências do Frontend (Node.js)
+/frontend/node_modules/
+/frontend/dist/
+
+# Arquivos de log
+*.log
+
+# Arquivos de build do Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Arquivos de ambiente (contêm senhas e chaves)
+.env
+.env.*

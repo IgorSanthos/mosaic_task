@@ -1,0 +1,69 @@
+
+.lists-container {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding: 1rem 0;
+  scrollbar-width: thin;
+  
+}
+
+.new-task{
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 20px;;
+  height: 20px;;
+  background-image: url(/src/assets/img/mais.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none; 
+}
+.list-item {
+  position: relative;
+  background: #F2E6DA;
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 260px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+
+
+.list-header input {
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+}
+
+.list-form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+}
+
+.new-list-section button{
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/mais.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}

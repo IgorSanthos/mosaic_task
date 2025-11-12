@@ -1,0 +1,243 @@
+
+.card-item {
+  display: grid;
+  gap: 2rem;
+  
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease-in-out;
+}
+
+.card-item:hover {
+  transform: scale(1.02);
+  background: #f2f2f2;
+}
+
+
+.sortable-card{
+  box-shadow:rgb(0 0 0) 0px 1px 2px !important;
+}
+
+.drag-handle{
+          cursor: grab;
+          padding: 0.2rem 0.4rem;
+          color: #ffffffff;
+          background:#1770cf;
+          user-select: none;
+        }
+
+/* bottones */
+
+.card-btn { 
+  display: flex;
+  gap: 15px;;
+  justify-content:end;
+  align-content: center;
+}
+.delete-card-btn{
+  width: 15px;
+  height: 15px;
+  background-image: url(/src/assets/img/excluir.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.delete-card-btn:hover{
+  cursor: pointer;
+}
+
+
+.save-card-btn{
+  width: 15px;;
+  height: 15px;;
+  background-image: url(/src/assets/img/salvar.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.save-card-btn:hover{
+  cursor: pointer;
+}
+
+
+.cancel-card-btn{
+  width: 15px;;
+  height: 15px;;
+  background-image: url(/src/assets/img/cancelar.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.cancel-card-btn:hover{
+  cursor: pointer;
+}
+
+.edit-card-btn{
+  width: 15px;;
+  height: 15px;;
+  background-image: url(/src/assets/img/editar.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.edit-card-btn:hover{
+  cursor: pointer;
+}
+
+
+/* *************************** */
+
+
+
+.card-form input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.card-form button {
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-form button:hover {
+  background: #246a99;
+}
+
+/* --- Modal de criação de card --- */
+.add-card-btn {
+  color: white;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-form input,
+.modal-form textarea {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-form textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.modal-actions button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 6rem;
+  height: auto;
+  font-size: clamp(.4rem, 1vw, 1rem);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.empty-drop-zone {
+  height: 60px;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-style: italic;
+  transition: all 0.2s ease;
+}
+
+.cards-container.over .empty-drop-zone {
+  border-color: #007bff;
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.drag-handle:hover {
+  color: #007bff;
+}
+
+
+.sortable-card.dragging {
+  opacity: 0.95;
+  box-shadow: 0 14px 30px rgba(18, 38, 63, 0.22), 0 6px 10px rgba(18, 38, 63, 0.12);
+  border-radius: 12px;
+  cursor: grabbing;
+}
+
+.drag-overlay {
+  pointer-events: none;
+  z-index: 99999;
+  transform: translateZ(9999px);
+}
+
+.drag-overlay-inner {
+  background: white;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 22px 40px rgba(10, 20, 40, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-width: 200px;
+  max-width: 280px;
+  opacity: 0.97;
+}
+
+

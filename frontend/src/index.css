@@ -1,0 +1,148 @@
+
+/* BOARD PAGE1 */
+body{
+    background-image: url(/src/assets/img/back2.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    height: 100vh;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.plus-btn{
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/mais.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+  background-color: #ffffff00;
+}
+
+.plus-btn:hover {
+  cursor: pointer;
+}
+
+.boards-container {
+  position: relative;
+  gap: 1rem;
+  background-color: white;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 2rem;
+  height: 120px;
+}
+
+.board-item h3 {
+  margin: 0;
+}
+
+.board-item a {
+  text-decoration: none;
+  color: #333;
+}
+
+.board-item a:hover {
+  color: #3498db;
+}
+
+.delete-btn{
+  position: absolute;
+  bottom: 7%;
+  right: 7%;
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/excluir.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.delete-btn:hover{
+  cursor: pointer;
+}
+
+
+.save-btn{
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/save.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.save-btn:hover{
+  cursor: pointer;
+}
+
+
+.cancel-btn{
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/cancel.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.cancel-btn:hover{
+  cursor: pointer;
+}
+
+.edit-btn{
+  width: 20px;
+  height: 20px;
+  background-image: url(/src/assets/img/editar.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+.edit-btn:hover{
+  cursor: pointer;
+}
+
+.plus-btn{
+  width: 15px;
+  height: 15px;
+  background-image: url(/src/assets/img/mais.png);
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+}
+
+/* PAGE LIST */
+.board-page {
+  padding: 1.5rem;
+  background-color: #e3e3e3;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.board-header .back-link:hover {
+  text-decoration: underline;
+}
+
+.board-title {
+  color: #333;
+}
+
+.new-list-section {
+  margin-bottom: 1rem;
+}

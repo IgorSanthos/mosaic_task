@@ -2,7 +2,7 @@
 
 //modelo para lógica de negócio antes de enviar para o front ou salvar no banco.
 
-package models
+package main // Changed package from models to main
 
 import "time"
 
@@ -14,4 +14,3 @@ type Board struct {
 	OwnerID     *int      `db:"owner_id" json:"owner_id,omitempty"`       // ponteiro, nil se NULL
 	CreatedAt   time.Time `db:"created_at" json:"created_at"`
 }
-

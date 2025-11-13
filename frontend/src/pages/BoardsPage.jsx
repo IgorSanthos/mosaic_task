@@ -84,11 +84,11 @@ function BoardsPage() {
       </form>
 
       {loading && <p>Carregando boards...</p>}
-      {error && <p>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
 
       <div className="boards-container">
         {boards.length === 0 && !loading ? (
-          <p>Nenhum board criado ainda.</p>
+          <p className="empty-state-message">Nenhum board criado ainda.</p>
         ) : (
           boards.map((board) => (
             <div key={board.id} className="board-item">

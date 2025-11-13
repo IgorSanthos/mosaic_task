@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CommentsContainer from "../comments/CommentsContainer";
+import { toast } from "react-toastify";
 import "./CardStyle.css";
 
 function CardItem({ card, onUpdated }) {
@@ -19,7 +20,7 @@ function CardItem({ card, onUpdated }) {
       if (!res.ok) {
         const text = await res.text();
         console.error("Erro ao salvar card:", text);
-        alert("Erro ao salvar card.");
+        toast.error("Erro ao salvar card.");
         return;
       }
 
@@ -27,7 +28,7 @@ function CardItem({ card, onUpdated }) {
       if (onUpdated) onUpdated();
     } catch (err) {
       console.error("Erro ao atualizar card:", err);
-      alert("Falha ao atualizar card (ver console).");
+      toast.error("Falha ao atualizar card.");
     }
   };
 
@@ -43,14 +44,14 @@ function CardItem({ card, onUpdated }) {
       if (!res.ok) {
         const text = await res.text();
         console.error("Erro ao deletar card:", text);
-        alert("Erro ao deletar card.");
+        toast.error("Erro ao deletar card.");
         return;
       }
 
       if (onUpdated) onUpdated();
     } catch (err) {
       console.error("Erro ao deletar card:", err);
-      alert("Falha ao deletar card (ver console).");
+      toast.error("Falha ao deletar card.");
     }
   };
 
@@ -69,12 +70,12 @@ function CardItem({ card, onUpdated }) {
           />
           <div className="card-btn">
             <button
-            className="save-card-btn"
+            className="card-icon-btn save-card-btn"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={save}
             >
             </button>
-            <button className="cancel-card-btn"
+            <button className="card-icon-btn cancel-card-btn"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={() => setEditing(false)}
             >
@@ -91,13 +92,13 @@ function CardItem({ card, onUpdated }) {
           )}
           <div className="card-btn">
             <button
-              className="edit-card-btn"
+              className="card-icon-btn edit-card-btn"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={() => setEditing(true)}
             >
             </button>
             <button
-              className="delete-card-btn"
+              className="card-icon-btn delete-card-btn"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={deleteCard}
             >

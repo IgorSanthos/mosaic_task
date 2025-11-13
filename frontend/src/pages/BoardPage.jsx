@@ -11,6 +11,7 @@ function BoardPage() {
   const [lists, setLists] = useState([]);
   const [cardsByList, setCardsByList] = useState({});
   const [draggedCard, setDraggedCard] = useState(null); // agora recebe o card inteiro
+  const [isListModalOpen, setIsListModalOpen] = useState(false);
 
   // 🔹 Carregar listas
   const fetchLists = async () => {
@@ -87,12 +88,20 @@ function BoardPage() {
           <img src="/src/assets/img/back.png" alt="" />
         </Link>
         <h1 className="board-title">{boardTitle || `Board #${id}`}</h1>
+        <div className="new-list-section"
+          onClick={() => setIsListModalOpen(true)}>
+          <button className="add-list-btn"></button>
+          Nova Lista
+        </div>
       </div>
 
-      <div className="new-list-section">
-        <ListForm boardId={id} onListCreated={fetchLists} />
-      </div>
 
+      <ListForm
+        isOpen={isListModalOpen}
+        onClose={() => setIsListModalOpen(false)}
+        onListCreated={fetchLists}
+        boardId={id}
+      />
       {/* 🔹 CONTEXTO DnD */}
       <DndContext
         collisionDetection={closestCorners}
@@ -136,7 +145,7 @@ function BoardPage() {
       >
         <div className="lists-container">
           {lists.length === 0 ? (
-            <p>Nenhuma lista criada ainda.</p>
+            <p className="empty-state-message">Nenhuma lista criada ainda.</p>
           ) : (
             lists.map((list) => (
               <ListItem

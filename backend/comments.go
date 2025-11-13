@@ -1,14 +1,12 @@
-package routes
+package main // Changed package from routes to main
 
 import (
     "encoding/json"
     "net/http"
     "strconv"
     "time"
-
     "github.com/go-chi/chi/v5"
     "github.com/jmoiron/sqlx"
-    "github.com/you/mosaic_task/backend/models"
 )
 
 func NewCommentsRouter(db *sqlx.DB) http.Handler {
@@ -23,7 +21,7 @@ func NewCommentsRouter(db *sqlx.DB) http.Handler {
             return
         }
 
-        var comments []models.Comment
+        var comments []Comment // Changed from models.Comment to Comment
         err = db.Select(&comments, "SELECT * FROM comments WHERE card_id = ? ORDER BY created_at ASC", cardId)
         if err != nil {
             http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -35,7 +33,7 @@ func NewCommentsRouter(db *sqlx.DB) http.Handler {
 
     // POST create comment
     r.Post("/", func(w http.ResponseWriter, r *http.Request) {
-        var comment models.Comment
+        var comment Comment // Changed from models.Comment to Comment
         if err := json.NewDecoder(r.Body).Decode(&comment); err != nil {
             http.Error(w, err.Error(), http.StatusBadRequest)
             return
@@ -67,7 +65,7 @@ func NewCommentsRouter(db *sqlx.DB) http.Handler {
             return
         }
 
-        var comment models.Comment
+        var comment Comment // Changed from models.Comment to Comment
         if err := json.NewDecoder(r.Body).Decode(&comment); err != nil {
             http.Error(w, err.Error(), http.StatusBadRequest)
             return

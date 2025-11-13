@@ -1,4 +1,8 @@
 
+/* ==========================================================================
+   1. ESTILOS DO ITEM DE CARD (`.card-item`)
+   ========================================================================== */
+
 .card-item {
   display: grid;
   gap: 2rem;
@@ -14,89 +18,44 @@
   background: #f2f2f2;
 }
 
-
-.sortable-card{
-  box-shadow:rgb(0 0 0) 0px 1px 2px !important;
-}
-
-.drag-handle{
-          cursor: grab;
-          padding: 0.2rem 0.4rem;
-          color: #ffffffff;
-          background:#1770cf;
-          user-select: none;
-        }
-
-/* bottones */
-
+/* Contêiner para os botões de ação dentro do card. */
 .card-btn { 
   display: flex;
   gap: 15px;;
   justify-content:end;
   align-content: center;
 }
-.delete-card-btn{
+
+/* Classe base para todos os botões de ícone no card (salvar, editar, etc.). */
+.card-icon-btn {
   width: 15px;
   height: 15px;
+  background-color: rgba(255, 255, 255, 0);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-style: none;
+  cursor: pointer;
+}
+
+.delete-card-btn {
   background-image: url(/src/assets/img/excluir.png);
-  background-color: rgba(255, 255, 255, 0);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-style: none;
 }
 
-.delete-card-btn:hover{
-  cursor: pointer;
-}
-
-
-.save-card-btn{
-  width: 15px;;
-  height: 15px;;
+.save-card-btn {
   background-image: url(/src/assets/img/salvar.png);
-  background-color: rgba(255, 255, 255, 0);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-style: none;
 }
 
-.save-card-btn:hover{
-  cursor: pointer;
-}
-
-
-.cancel-card-btn{
-  width: 15px;;
-  height: 15px;;
+.cancel-card-btn {
   background-image: url(/src/assets/img/cancelar.png);
-  background-color: rgba(255, 255, 255, 0);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-style: none;
 }
 
-.cancel-card-btn:hover{
-  cursor: pointer;
-}
-
-.edit-card-btn{
-  width: 15px;;
-  height: 15px;;
+.edit-card-btn {
   background-image: url(/src/assets/img/editar.png);
-  background-color: rgba(255, 255, 255, 0);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-style: none;
 }
 
-.edit-card-btn:hover{
-  cursor: pointer;
-}
-
-
-/* *************************** */
-
-
+/* ==========================================================================
+   2. FORMULÁRIO DE CARD (edição e criação)
+   ========================================================================== */
 
 .card-form input {
   width: 100%;
@@ -119,7 +78,10 @@
   background: #246a99;
 }
 
-/* --- Modal de criação de card --- */
+/* ==========================================================================
+   3. MODAL (Pop-up para criação de card)
+   ========================================================================== */
+
 .add-card-btn {
   color: white;
   border: none;
@@ -128,6 +90,7 @@
   cursor: pointer;
 }
 
+/* Fundo escurecido que cobre a tela inteira quando o modal está aberto. */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -141,6 +104,7 @@
   z-index: 999;
 }
 
+/* O conteúdo do modal em si (a caixa branca). */
 .modal-content {
   background: white;
   padding: 1.5rem;
@@ -150,6 +114,7 @@
   animation: fadeIn 0.2s ease-in-out;
 }
 
+/* Estilos para os campos de formulário dentro do modal. */
 .modal-form input,
 .modal-form textarea {
   width: 100%;
@@ -164,6 +129,7 @@
   resize: vertical;
 }
 
+/* Contêiner para os botões de ação do modal (Salvar, Cancelar). */
 .modal-actions {
   display: flex;
   justify-content: flex-end;
@@ -171,16 +137,21 @@
   margin-top: 1rem;
 }
 
+/* Estilo base para os botões dentro do modal. */
 .modal-actions button {
   padding: 0.4rem 0.8rem;
   border: none;
   border-radius: 6px;
   cursor: pointer;
   width: 6rem;
-  height: auto;
-  font-size: clamp(.4rem, 1vw, 1rem);
+  height: 3.5rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  background-color: #f0f0f0;
+  color: #333;
 }
 
+/* Animação de surgimento para o modal. */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -192,7 +163,21 @@
   }
 }
 
+/* Estilo específico para o botão "Salvar" no modal. */
+.modal-actions .save-btn {
+  background-color: #007bff;
+  color: white;
+}
 
+.modal-actions .save-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ==========================================================================
+   4. ESTILOS DE DRAG AND DROP (Arrastar e Soltar)
+   ========================================================================== */
+
+/* Zona pontilhada que aparece quando um card pode ser solto em uma lista vazia. */
 .empty-drop-zone {
   height: 60px;
   border: 2px dashed #ccc;
@@ -205,17 +190,27 @@
   transition: all 0.2s ease;
 }
 
+/* Estilo da zona de drop quando um card está sobre ela. */
 .cards-container.over .empty-drop-zone {
   border-color: #007bff;
   color: #007bff;
   background-color: rgba(0, 123, 255, 0.05);
 }
 
-.drag-handle:hover {
-  color: #007bff;
+.sortable-card{
+  box-shadow:rgb(0 0 0) 0px 1px 2px !important;
 }
 
+/* Alça para arrastar o card. */
+.drag-handle{
+          cursor: grab;
+          padding: 0.2rem 0.4rem;
+          color: #ffffffff;
+          background:#1770cf;
+          user-select: none;
+        }
 
+/* Estilo do card enquanto está sendo arrastado. */
 .sortable-card.dragging {
   opacity: 0.95;
   box-shadow: 0 14px 30px rgba(18, 38, 63, 0.22), 0 6px 10px rgba(18, 38, 63, 0.12);
@@ -223,12 +218,14 @@
   cursor: grabbing;
 }
 
+/* Contêiner da "sombra" ou "fantasma" do card que é arrastado. */
 .drag-overlay {
   pointer-events: none;
   z-index: 99999;
   transform: translateZ(9999px);
 }
 
+/* Estilo interno da sombra do card arrastado. */
 .drag-overlay-inner {
   background: white;
   padding: 0.8rem 1rem;
@@ -240,4 +237,6 @@
   opacity: 0.97;
 }
 
-
+.drag-handle:hover {
+  color: #007bff;
+}

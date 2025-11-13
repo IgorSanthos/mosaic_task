@@ -1,14 +1,12 @@
-package routes
+package main // Changed package from routes to main
 
 import (
 	"encoding/json"
 	"net/http"
 	"strconv"
 	"time"
-
 	"github.com/go-chi/chi/v5"
 	"github.com/jmoiron/sqlx"
-	"github.com/you/mosaic_task/backend/models"
 )
 
 // NewListsRouter cria o sub-roteador para /lists
@@ -17,7 +15,7 @@ func NewListsRouter(db *sqlx.DB) http.Handler {
 
 	// GET /lists - lista todas as listas
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		var lists []models.List
+		var lists []List // Changed from models.List to List
 		err := db.Select(&lists, "SELECT * FROM lists")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -29,7 +27,7 @@ func NewListsRouter(db *sqlx.DB) http.Handler {
 	// GET /lists/{id} - retorna uma lista específica
 	r.Get("/{id}", func(w http.ResponseWriter, r *http.Request) {
 		id, _ := strconv.Atoi(chi.URLParam(r, "id"))
-		var list models.List
+		var list List // Changed from models.List to List
 		err := db.Get(&list, "SELECT * FROM lists WHERE id = ?", id)
 		if err != nil {
 			http.Error(w, "Lista não encontrada", http.StatusNotFound)
@@ -40,7 +38,7 @@ func NewListsRouter(db *sqlx.DB) http.Handler {
 
 	// POST /lists - cria uma nova lista
 	r.Post("/", func(w http.ResponseWriter, r *http.Request) {
-		var list models.List
+		var list List // Changed from models.List to List
 		if err := json.NewDecoder(r.Body).Decode(&list); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -105,7 +103,7 @@ func NewListsRouter(db *sqlx.DB) http.Handler {
 			return
 		}
 
-		var updated models.List
+		var updated List // Changed from models.List to List
 		if err := db.Get(&updated, "SELECT * FROM lists WHERE id = ?", id); err != nil {
 			http.Error(w, "erro ao buscar lista atualizada: "+err.Error(), http.StatusInternalServerError)
 			return

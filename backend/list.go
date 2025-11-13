@@ -1,4 +1,4 @@
-package models
+package main // Changed package from models to main
 
 import "time"
 

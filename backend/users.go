@@ -1,14 +1,12 @@
-package routes
+package main // Changed package from routes to main
 
 import (
     "encoding/json"
     "net/http"
     "strconv"
     "time"
-
     "github.com/go-chi/chi/v5"
     "github.com/jmoiron/sqlx"
-    "github.com/you/mosaic_task/backend/models"
 )
 
 func NewUsersRouter(db *sqlx.DB) http.Handler {
@@ -16,7 +14,7 @@ func NewUsersRouter(db *sqlx.DB) http.Handler {
 
     // GET /api/users - lista todos os usuários
     r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-        var users []models.User
+        var users []User // Changed from models.User to User
         err := db.Select(&users, "SELECT * FROM users")
         if err != nil {
             http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -28,7 +26,7 @@ func NewUsersRouter(db *sqlx.DB) http.Handler {
     // GET /api/users/{id} - pega usuário por ID
     r.Get("/{id}", func(w http.ResponseWriter, r *http.Request) {
         id, _ := strconv.Atoi(chi.URLParam(r, "id"))
-        var user models.User
+        var user User // Changed from models.User to User
         err := db.Get(&user, "SELECT * FROM users WHERE id = ?", id)
         if err != nil {
             http.Error(w, err.Error(), http.StatusNotFound)
@@ -39,7 +37,7 @@ func NewUsersRouter(db *sqlx.DB) http.Handler {
 
     // POST /api/users - cria novo usuário
     r.Post("/", func(w http.ResponseWriter, r *http.Request) {
-        var user models.User
+        var user User // Changed from models.User to User
         if err := json.NewDecoder(r.Body).Decode(&user); err != nil {
             http.Error(w, err.Error(), http.StatusBadRequest)
             return
@@ -64,7 +62,7 @@ func NewUsersRouter(db *sqlx.DB) http.Handler {
     // PUT /api/users/{id} - atualiza usuário
     r.Put("/{id}", func(w http.ResponseWriter, r *http.Request) {
         id, _ := strconv.Atoi(chi.URLParam(r, "id"))
-        var user models.User
+        var user User // Changed from models.User to User
         if err := json.NewDecoder(r.Body).Decode(&user); err != nil {
             http.Error(w, err.Error(), http.StatusBadRequest)
             return

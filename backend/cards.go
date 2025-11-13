@@ -1,4 +1,4 @@
-package routes
+package main // Changed package from routes to main
 
 import (
     "encoding/json"
@@ -6,11 +6,11 @@ import (
     "log"
     "net/http"
     "strconv"
+    "strings" // Added strings import for TrimSpace
     "time"
 
     "github.com/go-chi/chi/v5"
     "github.com/jmoiron/sqlx"
-    "github.com/you/mosaic_task/backend/models"
 )
 
 
@@ -20,7 +20,7 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
 
 	// 🔹 GET /cards — retorna todos os cards (geral, para debug/admin)
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		var cards []models.Card
+		var cards []Card
 		err := db.Select(&cards, "SELECT * FROM cards ORDER BY position ASC")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -38,7 +38,7 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
 			return
 		}
 
-		var cards []models.Card
+		var cards []Card
 		err = db.Select(&cards, "SELECT * FROM cards WHERE list_id = ? ORDER BY position ASC", listId)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -51,7 +51,7 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
 
 	// 🔹 POST /cards — cria um novo card
 	r.Post("/", func(w http.ResponseWriter, r *http.Request) {
-		var card models.Card
+		var card Card // Changed from models.Card to Card
 		if err := json.NewDecoder(r.Body).Decode(&card); err != nil {
 			http.Error(w, "Erro ao decodificar JSON: "+err.Error(), http.StatusBadRequest)
 			return
@@ -62,8 +62,9 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
 			http.Error(w, "O campo list_id é obrigatório.", http.StatusBadRequest)
 			return
 		}
-		if card.Title == "" {
-			http.Error(w, "O título do card é obrigatório.", http.StatusBadRequest)
+		card.Title = strings.TrimSpace(card.Title) // Added TrimSpace
+		if card.Title == "" || len(card.Title) > 255 { // Added length validation
+			http.Error(w, "O título do card é obrigatório e deve ter no máximo 255 caracteres.", http.StatusBadRequest)
 			return
 		}
 
@@ -107,7 +108,7 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
         log.Printf("[DEBUG] Requisição PUT /cards/%d com body: %+v", id, incoming)
 
         // Buscar o card atual
-        var existing models.Card
+        var existing Card // Changed from models.Card to Card
         err = db.Get(&existing, "SELECT * FROM cards WHERE id = ?", id)
         if err != nil {
             log.Printf("[ERRO] Card %d não encontrado: %v", id, err)
@@ -116,8 +117,11 @@ func NewCardsRouter(db *sqlx.DB) http.Handler {
         }
 
         // Atualiza dinamicamente apenas o que veio
-        if v, ok := incoming["title"].(string); ok && v != "" {
-            existing.Title = v
+        if v, ok := incoming["title"].(string); ok { // Removed v != ""
+            trimmedTitle := strings.TrimSpace(v) // Added TrimSpace
+            if trimmedTitle != "" && len(trimmedTitle) <= 255 { // Added length validation
+                existing.Title = trimmedTitle
+            }
         }
         if v, ok := incoming["description"].(string); ok && v != "" {
             existing.Description = v

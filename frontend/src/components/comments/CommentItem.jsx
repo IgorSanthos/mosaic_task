@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 function CommentItem({ comment, onUpdated }) {
   const [editing, setEditing] = useState(false);
@@ -21,7 +22,7 @@ function CommentItem({ comment, onUpdated }) {
       if (onUpdated) onUpdated();
     } catch (err) {
       console.error("Erro ao atualizar comentário:", err);
-      alert("Erro ao salvar comentário.");
+      toast.error("Erro ao salvar comentário.");
     } finally {
       setLoading(false);
     }
@@ -29,7 +30,7 @@ function CommentItem({ comment, onUpdated }) {
 
   // 🔹 Deletar comentário
   const handleDelete = async () => {
-    if (!confirm("Excluir este comentário?")) return;
+    if (!window.confirm("Excluir este comentário?")) return;
     try {
       const res = await fetch(`http://localhost:8080/api/comments/${comment.id}`, {
         method: "DELETE",
@@ -39,7 +40,7 @@ function CommentItem({ comment, onUpdated }) {
       if (onUpdated) onUpdated();
     } catch (err) {
       console.error("Erro ao deletar comentário:", err);
-      alert("Erro ao excluir comentário.");
+      toast.error("Erro ao excluir comentário.");
     }
   };
 

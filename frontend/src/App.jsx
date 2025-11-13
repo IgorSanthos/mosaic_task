@@ -1,15 +1,18 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { Routes, Route } from "react-router-dom";
 import BoardsPage from "./pages/BoardsPage";
 import BoardPage from "./pages/BoardPage";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
+      <ToastContainer />
       <Routes>
         <Route path="/" element={<BoardsPage />} />
         <Route path="/board/:id" element={<BoardPage />} />
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 

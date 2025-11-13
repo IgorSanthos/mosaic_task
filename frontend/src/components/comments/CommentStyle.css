@@ -1,115 +1,75 @@
+/* ==========================================================================
+   Estilos para a Seção de Comentários
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CONTÊINER DE COMENTÁRIOS
+   ========================================================================== */
 
 .comments-container {
-  display: grid;
-  gap: 1rem;
-  margin-top: 0.8rem;
-  padding: 0.5rem;
-  background: #F2E6DA;
-  border-radius: 8px;
-  border: 1px solid #161616;
-}
-
-.comments-container .plus-btn{
-  width: 15px;
-  height: 15px;
-  background-image: url(/src/assets/img/mais.png);
-  background-color: rgba(255, 255, 255, 0);
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-style: none;
-  cursor: pointer;
-}
-
-.comment-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #1770cf49;
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  margin-bottom: 0.4rem;
-}
-
-.comment-item input {
-  width: 100%;
-  padding: 0.2rem 0.4rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
 }
 
 .comments-container h4 {
-  margin: 0 0 0.4rem 0;
+  font-size: 1.3rem;
+  color: #5e6c84;
+  margin-bottom: 0.8rem;
 }
 
+/* ==========================================================================
+   2. ITEM DE COMENTÁRIO
+   ========================================================================== */
 
-
-/* Modal reaproveita o mesmo estilo do modal de CardForm */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+.comment-item {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  z-index: 999;
-}
-
-.modal-content {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 12px;
-  width: 340px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  animation: fadeIn 0.2s ease-in-out;
-}
-
-.modal-form textarea {
-  width: 100%;
-  margin-top: 0.5rem;
-  padding: 0.4rem;
-  border: 1px solid #ccc;
+  padding: 0.6rem;
+  background-color: #f4f5f7;
   border-radius: 6px;
-  min-height: 70px;
-  resize: vertical;
+  margin-bottom: 0.5rem;
 }
 
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
-
-.modal-actions button {
-  padding: 0.4rem 0.8rem;
-  border: none;
-  border-radius: 6px;
+.comment-item p {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #172b4d;
+  flex-grow: 1;
   cursor: pointer;
 }
 
-.modal-actions button[type="submit"] {
-  background: #3498db;
-  color: white;
+.comment-item input {
+  font-size: 1.2rem;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  padding: 0.5rem;
+  width: 100%;
 }
 
-.modal-actions button.cancel-btn {
-  background: #e74c3c;
-  color: white;
+.comment-item .delete-btn {
+  position: static;
+  width: 12px;
+  height: 12px;
+  margin-left: 0.8rem;
+  opacity: 0; /* Fica invisível por padrão */
+  transition: opacity 0.2s ease;
 }
 
-.modal-actions button.cancel-btn:hover {
-  background: #c0392b;
+.comment-item:hover .delete-btn {
+  opacity: 0.6; /* Aparece no hover do item */
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.comment-item .delete-btn:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. FORMULÁRIO DE NOVO COMENTÁRIO
+   ========================================================================== */
+
+.comment-form {
+  display: flex;
+  gap: 0.5rem;
 }

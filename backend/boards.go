@@ -1,4 +1,4 @@
-package routes
+package main // Changed package from routes to main
 
 import (
 	"database/sql"
@@ -6,10 +6,8 @@ import (
 	"net/http"
 	"strconv"
 	"time"
-
 	"github.com/go-chi/chi/v5"
 	"github.com/jmoiron/sqlx"
-	"github.com/you/mosaic_task/backend/models"
 )
 
 // NewBoardsRouter cria o SubRoteador para Boards
@@ -18,7 +16,7 @@ func NewBoardsRouter(db *sqlx.DB) http.Handler {
 
 	// GET /api/boards -> lista todos os quadros
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		boards := []models.Board{}
+		boards := []Board{} // Changed from models.Board to Board
 		err := db.Select(&boards, 
 		`SELECT
 		 	id, 
@@ -44,7 +42,7 @@ func NewBoardsRouter(db *sqlx.DB) http.Handler {
 			return
 		}
 
-		var board models.Board
+		var board Board // Changed from models.Board to Board
 		err = db.Get(&board, `
 		SELECT
 		 	id, 
@@ -97,7 +95,7 @@ func NewBoardsRouter(db *sqlx.DB) http.Handler {
 		}
 		lastID, _ := res.LastInsertId()
 
-		var board models.Board
+		var board Board // Changed from models.Board to Board
 		_ = db.Get(&board, "SELECT id, title, description, owner_id, created_at FROM boards WHERE id = ?", lastID)
 		writeJSON(w, board, http.StatusCreated)
 	})
@@ -122,7 +120,7 @@ func NewBoardsRouter(db *sqlx.DB) http.Handler {
 		}
 
 		// Busca atual
-		var current models.Board
+		var current Board // Changed from models.Board to Board
 		if err := db.Get(&current, "SELECT id, title, COALESCE(description, '') AS description, owner_id, created_at FROM boards WHERE id = ?", id); err != nil {
 			if err == sql.ErrNoRows {
 				http.Error(w, "board não encontrado", http.StatusNotFound)
@@ -157,7 +155,7 @@ func NewBoardsRouter(db *sqlx.DB) http.Handler {
 			return
 		}
 
-		var board models.Board
+		var board Board // Changed from models.Board to Board
 		_ = db.Get(&board, "SELECT id, title, COALESCE(description, '') AS description, owner_id, created_at FROM boards WHERE id = ?", id)
 		writeJSON(w, board, http.StatusOK)
 		})

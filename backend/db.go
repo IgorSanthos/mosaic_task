@@ -6,8 +6,7 @@
 // PRAGMA foreign_keys = ON é importante para integridade referencial no SQLite.
 //
 // SetMaxOpenConns(1) evita problemas de concorrência típicos do SQLite (arquivo único).
-
-package db
+package main
 
 import (
 	"log"
@@ -17,7 +16,7 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-var DB *sqlx.DB
+var DB *sqlx.DB // Global DB connection
 
 // InitDB abre a conexão e cria as tabelas essenciais se não existirem.
 func InitDB(dataSource string) {
